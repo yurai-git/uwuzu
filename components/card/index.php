@@ -9,16 +9,16 @@ class Card
     public static function start(
         ?string $ariaLabel = null,
         bool $bypassSanitization = false,
+        CardColor $color = CardColor::Outlined,
         string $semanticName = 'uwuzu-card',
-        CardVariant $variant = CardVariant::Outlined,
     ): void {
         $ariaLabel = (!is_null($ariaLabel)) ? htmlspecialchars($ariaLabel) : null;
+        $color = $color->value;
         $semanticName = htmlspecialchars($semanticName);
-        $variant = $variant->value;
 
         $classes = filter_classes([
             "{$semanticName}",
-            "{$semanticName}--variant-{$variant}",
+            "{$semanticName}--color-{$color}",
         ]);
 
         $attributes = filter_attributes([

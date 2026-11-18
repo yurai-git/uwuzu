@@ -1,6 +1,6 @@
 <?php
 
-enum CardVariant: string
+enum CardColor: string
 {
     case Outlined = 'outlined';
 }

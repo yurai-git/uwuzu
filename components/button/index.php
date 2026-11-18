@@ -18,6 +18,7 @@ class Button
     public static function start(
         ?string $ariaLabel = null,
         bool $bypassSanitization = false,
+        ButtonColor $color = ButtonColor::Filled,
         bool $disabled = false,
         bool $download = false,
         ButtonError $error = ButtonError::None,
@@ -30,9 +31,9 @@ class Button
         bool $softDisabled = false,
         ?string $target = null,
         string $type = 'submit',
-        ButtonVariant $variant = ButtonVariant::Filled,
     ): void {
         $ariaLabel = (!is_null($ariaLabel)) ? htmlspecialchars($ariaLabel) : null;
+        $color = $color->value;
         $error = $error->value;
         $href = (!is_null($href)) ? htmlspecialchars($href) : null;
         $icon = (!is_null($icon)) ? htmlspecialchars($icon) : null;
@@ -42,15 +43,14 @@ class Button
         $size = $size->value;
         $target = (!is_null($target)) ? htmlspecialchars($target) : null;
         $type = htmlspecialchars($type);
-        $variant = $variant->value;
 
         $state = ($disabled || $softDisabled) ? 'disabled' : 'enabled';
 
         $containerClasses = filter_classes([
+            "{$semanticName}--color-{$color}",
             "{$semanticName}--error-{$error}",
             "{$semanticName}--size-{$size}",
             "{$semanticName}--state-{$state}",
-            "{$semanticName}--variant-{$variant}",
             "{$semanticName}__container",
         ]);
 

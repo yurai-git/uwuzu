@@ -1,5 +1,13 @@
 <?php
 
+enum ButtonColor: string
+{
+    case Filled = 'filled';
+    case Ghost = 'ghost';
+    case Outlined = 'outlined';
+    case Tonal = 'tonal';
+}
+
 enum ButtonError: string
 {
     case Always = 'always';
@@ -12,12 +20,4 @@ enum ButtonSize: string
     case Large = 'large';
     case Medium = 'medium';
     case Small = 'small';
-}
-
-enum ButtonVariant: string
-{
-    case Filled = 'filled';
-    case Ghost = 'ghost';
-    case Outlined = 'outlined';
-    case Tonal = 'tonal';
 }
