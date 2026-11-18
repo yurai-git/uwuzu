@@ -46,12 +46,12 @@ class Button
 
         $state = ($disabled || $softDisabled) ? 'disabled' : 'enabled';
 
-        $containerClasses = filter_classes([
+        $classes = filter_classes([
+            "{$semanticName}",
             "{$semanticName}--color-{$color}",
             "{$semanticName}--error-{$error}",
             "{$semanticName}--size-{$size}",
             "{$semanticName}--state-{$state}",
-            "{$semanticName}__container",
         ]);
 
         $inner = self::inner(
@@ -64,7 +64,7 @@ class Button
             $attributes = filter_attributes([
                 'aria-disabled' => ($disabled || $softDisabled) ? 'true' : null,
                 'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
-                'class' => $semanticName,
+                'class' => $classes,
                 'download' => $download,
                 'href' => $href,
                 'onclick' => $softDisabled ? 'return false;' : null,
@@ -78,7 +78,7 @@ class Button
             $attributes = filter_attributes([
                 'aria-disabled' => $softDisabled ? 'true' : null,
                 'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
-                'class' => $semanticName,
+                'class' => $classes,
                 'disabled' => $disabled,
                 'onclick' => $softDisabled ? 'return false;' : null,
                 'type' => $type,
@@ -89,7 +89,6 @@ class Button
         $result = (object)[
             'attributes' => $attributes,
             'bypassSanitization' => $bypassSanitization,
-            'containerClasses' => $containerClasses,
             'element' => $element,
             'inner' => $inner,
             'semanticName' => $semanticName,
@@ -104,7 +103,7 @@ class Button
         $stack = array_pop(self::$stack);
 
         $rootStart = implode(' ', [$stack->element, $stack->attributes]);
-        $containerStart = implode(' ', ['div', "class='{$stack->containerClasses}'"]);
+        $containerStart = implode(' ', ['div', "class='{$stack->semanticName}__container'"]);
         $innerContent = ($stack->bypassSanitization) ? ob_get_clean() : htmlspecialchars(ob_get_clean());
         $inner = $stack->inner;
 
