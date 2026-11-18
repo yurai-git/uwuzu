@@ -120,7 +120,7 @@ class Button
         <{$rootStart}>
             <{$containerStart}>
                 {$innerContent}
-                {$stack->inner}
+                {$inner}
                 {$focusRing}
             </{$containerEnd}>
         </{$rootEnd}>
