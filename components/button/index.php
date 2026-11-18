@@ -63,25 +63,25 @@ class Button
         if (!is_null($href)) {
             $attributes = filter_attributes([
                 'aria-disabled' => ($disabled || $softDisabled) ? 'true' : null,
-                'aria-label' => $ariaLabel,
+                'aria-label' => (!is_null($ariaLabel)) ? "{$ariaLabel}" : null,
                 'class' => $classes,
                 'download' => $download,
-                'href' => $href,
+                'href' => "{$href}",
                 'onclick' => $softDisabled ? 'return false;' : null,
-                'rel' => $rel,
+                'rel' => (!is_null($rel)) ? "{$rel}" : null,
                 'style' => ($disabled || $softDisabled) ? 'pointer-events: none;' : null,
                 'tabindex' => $disabled ? '-1' : null,
-                'target' => $target,
+                'target' => (!is_null($target)) ? "{$target}" : null,
             ]);
             $element = 'a';
         } else {
             $attributes = filter_attributes([
-                'aria-disabled' => $softDisabled,
-                'aria-label' => $ariaLabel,
+                'aria-disabled' => $softDisabled ? 'true' : null,
+                'aria-label' => (!is_null($ariaLabel)) ? "{$ariaLabel}" : null,
                 'class' => $classes,
                 'disabled' => $disabled,
                 'onclick' => $softDisabled ? 'return false;' : null,
-                'type' => $type,
+                'type' => "{$type}",
             ]);
             $element = 'button';
         }

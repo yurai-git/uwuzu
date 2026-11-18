@@ -22,7 +22,7 @@ class Card
         ]);
 
         $attributes = filter_attributes([
-            'aria-label' => $ariaLabel,
+            'aria-label' => (!is_null($ariaLabel)) ? "{$ariaLabel}" : null,
             'class' => $classes,
         ]);
         $element = 'div';

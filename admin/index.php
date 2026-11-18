@@ -225,7 +225,6 @@ $pdo = null;
                 <?php Button::create(
                     label: 'セットアップ開始！',
                     href: '/admin/setup_db_php.php',
-                    size: ButtonSize::Medium,
                 ); ?>
             <?php Card::end(); ?>
         </div>

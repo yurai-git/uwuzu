@@ -1,6 +1,6 @@
 <?php
 
-function filter_classes(array $argument): string
+function filter_classes(array $argument): ?string
 {
     $classes = array_filter(
         $argument,
@@ -8,5 +8,5 @@ function filter_classes(array $argument): string
     );
     $classString = implode(' ', $classes);
 
-    return $classString;
+    return $classString !== '' ? $classString : null;
 }
