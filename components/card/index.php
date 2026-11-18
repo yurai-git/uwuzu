@@ -22,7 +22,7 @@ class Card
         ]);
 
         $attributes = filter_attributes([
-            'aria-label' => (!is_null($ariaLabel)) ? "{$ariaLabel}" : null,
+            'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
             'class' => $classes,
         ]);
         $element = 'div';
@@ -41,12 +41,15 @@ class Card
     public static function end(): void
     {
         $stack = array_pop(self::$stack);
+
+        $rootStart = implode(' ', [$stack->element, $stack->attributes]);
         $innerContent = ($stack->bypassSanitization) ? ob_get_clean() : htmlspecialchars(ob_get_clean());
+        $rootEnd = $stack->element;
 
         $result = <<<EOT
-        <{$stack->element} {$stack->attributes}>
+        <{$rootStart}>
             {$innerContent}
-        </{$stack->element}>
+        </{$rootEnd}>
         EOT;
 
         echo $result;

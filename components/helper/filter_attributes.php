@@ -4,13 +4,12 @@ function filter_attributes(array $argument): string
 {
     $attributes = array_filter(
         $argument,
-        fn ($value, $key) => !is_null($value) && $value !== false,
-        ARRAY_FILTER_USE_BOTH,
+        fn ($value) => !is_null($value) && $value !== false,
     );
     $attributeString = implode(' ', array_map(
         static function ($value, $key) {
             if (is_bool($value)) {
-                return "{$key}";
+                return $key;
             } else {
                 return "{$key}='{$value}'";
             }

@@ -63,25 +63,25 @@ class Button
         if (!is_null($href)) {
             $attributes = filter_attributes([
                 'aria-disabled' => ($disabled || $softDisabled) ? 'true' : null,
-                'aria-label' => (!is_null($ariaLabel)) ? "{$ariaLabel}" : null,
+                'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
                 'class' => $classes,
                 'download' => $download,
-                'href' => "{$href}",
+                'href' => $href,
                 'onclick' => $softDisabled ? 'return false;' : null,
-                'rel' => (!is_null($rel)) ? "{$rel}" : null,
+                'rel' => (!is_null($rel)) ? $rel : null,
                 'style' => ($disabled || $softDisabled) ? 'pointer-events: none;' : null,
                 'tabindex' => $disabled ? '-1' : null,
-                'target' => (!is_null($target)) ? "{$target}" : null,
+                'target' => (!is_null($target)) ? $target : null,
             ]);
             $element = 'a';
         } else {
             $attributes = filter_attributes([
                 'aria-disabled' => $softDisabled ? 'true' : null,
-                'aria-label' => (!is_null($ariaLabel)) ? "{$ariaLabel}" : null,
+                'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
                 'class' => $classes,
                 'disabled' => $disabled,
                 'onclick' => $softDisabled ? 'return false;' : null,
-                'type' => "{$type}",
+                'type' => $type,
             ]);
             $element = 'button';
         }
@@ -101,7 +101,11 @@ class Button
     public static function end(): void
     {
         $stack = array_pop(self::$stack);
+
+        $rootStart = implode(' ', [$stack->element, $stack->attributes]);
+        $containerStart = implode(' ', ['div', "{$stack->semanticName}__container"]);
         $innerContent = ($stack->bypassSanitization) ? ob_get_clean() : htmlspecialchars(ob_get_clean());
+        $inner = $stack->inner;
 
         ob_start();
         FocusRing::create(
@@ -109,14 +113,17 @@ class Button
         );
         $focusRing = ob_get_clean();
 
+        $containerEnd = 'div';
+        $rootEnd = $stack->element;
+
         $result = <<<EOT
-        <{$stack->element} {$stack->attributes}>
-            <div class="{$stack->semanticName}__container">
+        <{$rootStart}>
+            <{$containerStart}>
                 {$innerContent}
                 {$stack->inner}
                 {$focusRing}
-            </div>
-        </{$stack->element}>
+            </{$containerEnd}>
+        </{$rootEnd}>
         EOT;
 
         echo $result;
