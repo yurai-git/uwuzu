@@ -1,5 +1,12 @@
 <?php
 
+namespace Uwuzu\Components;
+
+use Uwuzu\Components\Button\Color;
+use Uwuzu\Components\Button\Error;
+use Uwuzu\Components\Button\Size;
+use Uwuzu\Components\Helper;
+
 require_once __DIR__ . '/enumerations.php';
 
 class Button
@@ -18,16 +25,16 @@ class Button
     public static function start(
         ?string $ariaLabel = null,
         bool $bypassSanitization = false,
-        ButtonColor $color = ButtonColor::Filled,
+        Color $color = Color::Filled,
         bool $disabled = false,
         bool $download = false,
-        ButtonError $error = ButtonError::None,
+        Error $error = Error::None,
         ?string $href = null,
         ?string $icon = null,
         ?string $label = null,
         ?string $rel = null,
         string $semanticName = 'uwuzu-button',
-        ButtonSize $size = ButtonSize::Medium,
+        Size $size = Size::Medium,
         bool $softDisabled = false,
         ?string $target = null,
         string $type = 'submit',
@@ -46,7 +53,7 @@ class Button
 
         $state = ($disabled || $softDisabled) ? 'disabled' : 'enabled';
 
-        $classes = filter_classes([
+        $classes = Helper::FilterClasses([
             "{$semanticName}",
             "{$semanticName}--color-{$color}",
             "{$semanticName}--error-{$error}",
@@ -61,7 +68,7 @@ class Button
         );
 
         if (!is_null($href)) {
-            $attributes = filter_attributes([
+            $attributes = Helper::FilterAttributes([
                 'aria-disabled' => ($disabled || $softDisabled) ? 'true' : null,
                 'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
                 'class' => $classes,
@@ -75,7 +82,7 @@ class Button
             ]);
             $element = 'a';
         } else {
-            $attributes = filter_attributes([
+            $attributes = Helper::FilterAttributes([
                 'aria-disabled' => $softDisabled ? 'true' : null,
                 'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
                 'class' => $classes,

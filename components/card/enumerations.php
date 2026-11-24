@@ -1,6 +1,8 @@
 <?php
 
-enum CardColor: string
+namespace Uwuzu\Components\Card;
+
+enum Color: string
 {
     case Outlined = 'outlined';
 }

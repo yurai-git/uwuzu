@@ -1,17 +1,21 @@
 <?php
 
+namespace Uwuzu\Components;
+
+use Uwuzu\Components\Helper;
+
 class FocusRing
 {
     public static function create(
         ?string $childName = null,
         string $semanticName = 'uwuzu-focus-ring',
     ): void {
-        $classes = filter_classes([
+        $classes = Helper::FilterClasses([
             $childName,
             $semanticName,
         ]);
 
-        $attributes = filter_attributes([
+        $attributes = Helper::FilterAttributes([
             'aria-hidden' => 'true',
             'class' => $classes,
         ]);

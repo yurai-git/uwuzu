@@ -1,5 +1,10 @@
 <?php
 
+namespace Uwuzu\Components;
+
+use Uwuzu\Components\Helper;
+use Uwuzu\Components\Card\Color;
+
 require_once __DIR__ . '/enumerations.php';
 
 class Card
@@ -9,19 +14,19 @@ class Card
     public static function start(
         ?string $ariaLabel = null,
         bool $bypassSanitization = false,
-        CardColor $color = CardColor::Outlined,
+        Color $color = Color::Outlined,
         string $semanticName = 'uwuzu-card',
     ): void {
         $ariaLabel = (!is_null($ariaLabel)) ? htmlspecialchars($ariaLabel) : null;
         $color = $color->value;
         $semanticName = htmlspecialchars($semanticName);
 
-        $classes = filter_classes([
+        $classes = Helper::FilterClasses([
             "{$semanticName}",
             "{$semanticName}--color-{$color}",
         ]);
 
-        $attributes = filter_attributes([
+        $attributes = Helper::FilterAttributes([
             'aria-label' => (!is_null($ariaLabel)) ? $ariaLabel : null,
             'class' => $classes,
         ]);

@@ -36,9 +36,9 @@ parameter.
 
 ### `start()`
 
-| Name                 | Type                     | Default               | Description                                                        |
-| -------------------- | ------------------------ | --------------------- | ------------------------------------------------------------------ |
-| `ariaLabel`          | `string \| null`         | `null`                | Adds an accessible name. Equivalent to the `aria-label` attribute. |
-| `bypassSanitization` | `boolean`                | `false`               | Bypasses HTML sanitization of the inner content.                   |
-| `color`              | `CardColor ('Outlined')` | `CardColor::Outlined` | Defines the color of the component.                                |
-| `semanticName`       | `string`                 | `'uwuzu-card'`        | Defines the semantic name of the component.                        |
+| Name                 | Type                 | Default           | Description                                                        |
+| -------------------- | -------------------- | ----------------- | ------------------------------------------------------------------ |
+| `ariaLabel`          | `string \| null`     | `null`            | Adds an accessible name. Equivalent to the `aria-label` attribute. |
+| `bypassSanitization` | `boolean`            | `false`           | Bypasses HTML sanitization of the inner content.                   |
+| `color`              | `Color ('Outlined')` | `Color::Outlined` | Defines the color of the component.                                |
+| `semanticName`       | `string`             | `'uwuzu-card'`    | Defines the semantic name of the component.                        |

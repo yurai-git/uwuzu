@@ -1,6 +1,8 @@
 <?php
 
-enum ButtonColor: string
+namespace Uwuzu\Components\Button;
+
+enum Color: string
 {
     case Filled = 'filled';
     case Ghost = 'ghost';
@@ -8,14 +10,14 @@ enum ButtonColor: string
     case Tonal = 'tonal';
 }
 
-enum ButtonError: string
+enum Error: string
 {
     case Always = 'always';
     case Hover = 'hover';
     case None = 'none';
 }
 
-enum ButtonSize: string
+enum Size: string
 {
     case Large = 'large';
     case Medium = 'medium';
