@@ -7,6 +7,6 @@ require_once __DIR__ . '/filter_classes.php';
 
 class Helper
 {
-    use Helper\Traits\FilterAttributes;
-    use Helper\Traits\FilterClasses;
+    use Helper\FilterAttributes;
+    use Helper\FilterClasses;
 }

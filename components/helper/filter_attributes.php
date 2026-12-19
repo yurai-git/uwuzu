@@ -1,6 +1,6 @@
 <?php
 
-namespace Uwuzu\Components\Helper\Traits;
+namespace Uwuzu\Components\Helper;
 
 trait FilterAttributes
 {
