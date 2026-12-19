@@ -6,6 +6,9 @@ require_once("{$_SERVER['DOCUMENT_ROOT']}/components/index.php");
 use Uwuzu\Components\Button;
 use Uwuzu\Components\Card;
 
+$softwarefile = "../server/uwuzuinfo.txt";
+$softwaredata = file_get_contents($softwarefile);
+
 $softwaredata = explode( "\n", $softwaredata );
 $cnt = count( $softwaredata );
 for( $i=0;$i<$cnt;$i++ ){
