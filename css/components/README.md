@@ -4,7 +4,7 @@ Accessible UI component styles for uwuzu.
 
 ## Tasks
 
-### Adding Components
+### Adding components
 
 - [ ] Add Avatar
 - [ ] Add Badge
@@ -44,9 +44,13 @@ Accessible UI component styles for uwuzu.
 
 ## Tasks in progress
 
-### Adding Components
+### Adding components
 
-- [ ] Add Button
 - [ ] Add Card
 - [ ] Add Focus Ring
 
+## Completed tasks
+
+### Adding components
+
+- [x] Add Button

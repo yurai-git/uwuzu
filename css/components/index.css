@@ -1,3 +1,7 @@
-@import './button.css';
-@import './card.css';
-@import './focus_ring.css';
+@import 'button.css';
+@import 'card.css';
+@import 'focus_ring.css';
+
+:root {
+  color-scheme: light dark;
+}
