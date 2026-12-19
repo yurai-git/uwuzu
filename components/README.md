@@ -54,6 +54,6 @@ Accessible UI component logics built with PHP for uwuzu.
 
 ### Adding Components
 
-- [x] ~~Add Button~~
-- [x] ~~Add Card~~
-- [x] ~~Add Focus Ring~~
+- [x] Add Button
+- [x] Add Card
+- [x] Add Focus Ring
