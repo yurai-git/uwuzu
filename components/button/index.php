@@ -54,6 +54,7 @@ class Button
         $state = ($disabled || $softDisabled) ? 'disabled' : 'enabled';
 
         $classes = Helper::FilterClasses([
+            'uwuzu-component',
             "{$semanticName}",
             "{$semanticName}--color-{$color}",
             "{$semanticName}--error-{$error}",

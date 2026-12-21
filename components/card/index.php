@@ -22,6 +22,7 @@ class Card
         $semanticName = htmlspecialchars($semanticName);
 
         $classes = Helper::FilterClasses([
+            'uwuzu-component',
             "{$semanticName}",
             "{$semanticName}--color-{$color}",
         ]);

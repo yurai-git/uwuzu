@@ -11,6 +11,7 @@ class FocusRing
         string $semanticName = 'uwuzu-focus-ring',
     ): void {
         $classes = Helper::FilterClasses([
+            'uwuzu-component',
             $childName,
             $semanticName,
         ]);
