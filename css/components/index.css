@@ -2,6 +2,16 @@
 @import 'card.css';
 @import 'focus_ring.css';
 
+.uwuzu-component {
+  ol, ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  p {
+    margin: 0;
+  }
+}
 :root {
   color-scheme: light dark;
 }
