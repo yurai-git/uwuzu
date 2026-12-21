@@ -37,6 +37,7 @@ Accessible UI component logics built with PHP for uwuzu.
 - [ ] Add Profile
 - [ ] Add Progress
 - [ ] Add Radio
+- [ ] Add Scroll Wrapper
 - [ ] Add Search
 - [ ] Add Select
 - [ ] Add Sheet

@@ -29,6 +29,7 @@ Accessible UI component styles for uwuzu.
 - [ ] Add Profile
 - [ ] Add Progress
 - [ ] Add Radio
+- [ ] Add Scroll Wrapper
 - [ ] Add Search
 - [ ] Add Select
 - [ ] Add Sheet
