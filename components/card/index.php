@@ -55,7 +55,7 @@ class Card
         $stack = array_pop(self::$stack);
 
         $rootStart = implode(' ', [$stack->element, $stack->attributes]);
-        $innerContent = Helper::EscapeHtml(string: $content, bypassSanitization: $stack->bypassSanitization);
+        $innerContent = Helper::EscapeHtml(bypassSanitization: $stack->bypassSanitization, string: $content);
         $rootEnd = $stack->element;
 
         $result = <<<EOT

@@ -124,7 +124,7 @@ class Button
 
         $rootStart = implode(' ', [$stack->element, $stack->attributes]);
         $containerStart = implode(' ', ['div', "class='{$stack->semanticName}__container'"]);
-        $innerContent = Helper::EscapeHtml(string: $content, bypassSanitization: $stack->bypassSanitization);
+        $innerContent = Helper::EscapeHtml(bypassSanitization: $stack->bypassSanitization, string: $content);
         $inner = $stack->inner;
         $focusRing = FocusRing::getCreate(childName: "{$stack->semanticName}__focus-ring");
 

@@ -6,7 +6,7 @@ trait EscapeHtml
 {
     public static function EscapeHtml(
         bool $bypassSanitization = false,
-        ?string $string,
+        ?string $string = null,
     ): ?string {
         if (is_null($string)) {
             return null;
