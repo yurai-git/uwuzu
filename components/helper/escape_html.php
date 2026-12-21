@@ -8,9 +8,7 @@ trait EscapeHtml
         bool $bypassSanitization = false,
         ?string $string = null,
     ): ?string {
-        if (is_null($string)) {
-            return null;
-        } elseif ($bypassSanitization) {
+        if (is_null($string) || $bypassSanitization) {
             return $string;
         } else {
             return htmlspecialchars($string, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401);
