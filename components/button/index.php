@@ -14,12 +14,23 @@ class Button
     private static array $stack = [];
 
     public static function create(
-        mixed ...$args
+        mixed ...$args,
     ): void {
+        echo self::getCreate(...$args);
+    }
+
+    public static function end(): void
+    {
+        echo self::getEnd();
+    }
+
+    public static function getCreate(
+        mixed ...$args,
+    ): string {
         $args['bypassSanitization'] = false;
 
         self::start(...$args);
-        self::end();
+        return self::getEnd();
     }
 
     public static function start(
@@ -39,17 +50,17 @@ class Button
         ?string $target = null,
         string $type = 'submit',
     ): void {
-        $ariaLabel = (!is_null($ariaLabel)) ? htmlspecialchars($ariaLabel) : null;
+        $ariaLabel = Helper::EscapeHtml(string: $ariaLabel);
         $color = $color->value;
         $error = $error->value;
-        $href = (!is_null($href)) ? htmlspecialchars($href) : null;
-        $icon = (!is_null($icon)) ? htmlspecialchars($icon) : null;
-        $label = (!is_null($label)) ? htmlspecialchars($label) : null;
-        $rel = (!is_null($rel)) ? htmlspecialchars($rel) : null;
-        $semanticName = htmlspecialchars($semanticName);
+        $href = Helper::EscapeHtml(string: $href);
+        $icon = Helper::EscapeHtml(string: $icon);
+        $label = Helper::EscapeHtml(string: $label);
+        $rel = Helper::EscapeHtml(string: $rel);
+        $semanticName = Helper::EscapeHtml(string: $semanticName);
         $size = $size->value;
-        $target = (!is_null($target)) ? htmlspecialchars($target) : null;
-        $type = htmlspecialchars($type);
+        $target = Helper::EscapeHtml(string: $target);
+        $type = Helper::EscapeHtml(string: $type);
 
         $state = ($disabled || $softDisabled) ? 'disabled' : 'enabled';
 
@@ -106,20 +117,16 @@ class Button
         ob_start();
     }
 
-    public static function end(): void
+    public static function getEnd(): string
     {
+        $content = ob_get_clean();
         $stack = array_pop(self::$stack);
 
         $rootStart = implode(' ', [$stack->element, $stack->attributes]);
         $containerStart = implode(' ', ['div', "class='{$stack->semanticName}__container'"]);
-        $innerContent = ($stack->bypassSanitization) ? ob_get_clean() : htmlspecialchars(ob_get_clean());
+        $innerContent = Helper::EscapeHtml(string: $content, bypassSanitization: $stack->bypassSanitization);
         $inner = $stack->inner;
-
-        ob_start();
-        FocusRing::create(
-            childName: "{$stack->semanticName}__focus-ring",
-        );
-        $focusRing = ob_get_clean();
+        $focusRing = FocusRing::getCreate(childName: "{$stack->semanticName}__focus-ring");
 
         $containerEnd = 'div';
         $rootEnd = $stack->element;
@@ -134,11 +141,14 @@ class Button
         </{$rootEnd}>
         EOT;
 
-        echo $result;
+        return $result;
     }
 
-    private static function inner(?string $icon, ?string $label, string $semanticName): string
-    {
+    private static function inner(
+        ?string $icon,
+        ?string $label,
+        string $semanticName,
+    ): string {
         $inner = array_filter([
             !is_null($icon) ? "<span aria-hidden='true' class='{$semanticName}__icon'><svg><use href='{$icon}' /></svg></span>" : null,
             !is_null($label) ? "<span class='{$semanticName}__label'>{$label}</span>" : null,

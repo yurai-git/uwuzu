@@ -7,13 +7,19 @@ use Uwuzu\Components\Helper;
 class FocusRing
 {
     public static function create(
+        mixed ...$args,
+    ): void {
+        echo self::getCreate(...$args);
+    }
+
+    public static function getCreate(
         ?string $childName = null,
         string $semanticName = 'uwuzu-focus-ring',
-    ): void {
+    ): string {
         $classes = Helper::FilterClasses([
             'uwuzu-component',
-            $childName,
             $semanticName,
+            $childName,
         ]);
 
         $attributes = Helper::FilterAttributes([
@@ -21,6 +27,6 @@ class FocusRing
             'class' => $classes,
         ]);
 
-        echo "<div {$attributes}></div>";
+        return "<div {$attributes}></div>";
     }
 }
