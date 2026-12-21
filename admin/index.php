@@ -206,20 +206,27 @@ $pdo = null;
             <?php }?>
             <br>
             セットアップ中にエラーに遭遇した場合はdocs.uwuzu.comを確認し、解消に向けて取り組みましょう！</p>
-        
-            <div class="module_chk">
-                <div class="p2">Already setが設定済みでNot setが未設定です。</div>
-                <div class="p2">PHPの必須モジュールの確認は全ての必須モジュールを対象に行われるものではありません。php側にてデフォルトでインストール・有効になっているものはチェック・表示しない場合がございます。</div>
-                <?php foreach ($extension_status as $name => $status): ?>
-                    <p>
-                        <?php echo htmlspecialchars($name); ?> :
-                        <?php
-                            echo $status ? "Already set✅" : "Not set🟥";
-                        ?>
-                    </p>
-                <?php endforeach; ?>
-            </div>
 
+            <?php Card::start(
+                bypassSanitization: true,
+            ); ?>
+                <div class="supporting-text">
+                    <p>Already setが設定済みでNot setが未設定です。</p>
+                    <p>PHPの必須モジュールの確認は全ての必須モジュールを対象に行われるものではありません。php側にてデフォルトでインストール・有効になっているものはチェック・表示しない場合がございます。</p>
+                </div>
+                <div class="content">
+                    <?php foreach ($extension_status as $name => $status): ?>
+                        <ul>
+                            <li>
+                                <?= htmlspecialchars($name); ?> :
+                                <?php
+                                    echo $status ? "Already set✅" : "Not set🟥";
+                                ?>
+                            </li>
+                        </ul>
+                    <?php endforeach; ?>
+                </div>
+            <?php Card::end(); ?>
 
         <p>uwuzu<br>Version : <?php echo $uwuzuinfo[1]?></p>
             <?php Card::start(
