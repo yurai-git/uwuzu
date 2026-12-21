@@ -139,7 +139,7 @@ body{
     font-weight: normal;
 }
 
-.textbox p{
+.textbox p:not(.uwuzu-component p){
     word-wrap: break-word;
     line-height: 20px;
     color: var(--text-color);
@@ -1198,7 +1198,7 @@ p img{
         color: var(--dark-text-color);
     }
     
-    .textbox p{
+    .textbox p:not(.uwuzu-component p){
         color: var(--dark-text-color);
     }
     
