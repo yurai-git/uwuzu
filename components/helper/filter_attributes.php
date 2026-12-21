@@ -4,7 +4,7 @@ namespace Uwuzu\Components\Helper;
 
 trait FilterAttributes
 {
-    public static function FilterAttributes(array $argument): string
+    public static function FilterAttributes(array $argument): ?string
     {
         $attributes = array_filter(
             $argument,
@@ -22,6 +22,10 @@ trait FilterAttributes
             array_keys($attributes),
         ));
 
-        return $attributeString;
+        if ($attributeString === '') {
+            return null;
+        } else {
+            return $attributeString;
+        }
     }
 }

@@ -12,6 +12,10 @@ trait FilterClasses
         );
         $classString = implode(' ', $classes);
 
-        return $classString !== '' ? $classString : null;
+        if ($classString === '') {
+            return null;
+        } else {
+            return $classString;
+        }
     }
 }
