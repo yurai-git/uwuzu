@@ -13,14 +13,23 @@
     outline-offset: -1px;
     padding: 32px;
     position: relative;
+    transition-duration: 250ms;
+    transition-property: background-color, outline-color;
+    transition-timing-function: ease-in-out;
 
     & > .content {
       color: light-dark(var(--text-color, #252525), var(--dark-text-color, #fff));
       font: 400 1rem / 1.5 var(--Text-fonts, 'BIZ UDPGothic'), sans-serif;
+      overflow-wrap: break-word;
+      text-align: start;
+      transition: color 250ms ease-in-out;
     }
     & > .supporting-text {
       color: light-dark(var(--subtext-color, #999), var(--dark-subtext-color, #ccc));
       font: 400 0.75rem / 1.5 var(--Text-fonts, 'BIZ UDPGothic'), sans-serif;
+      overflow-wrap: break-word;
+      text-align: start;
+      transition: color 250ms ease-in-out;
     }
     & > .uwuzu-button {
       align-self: center;

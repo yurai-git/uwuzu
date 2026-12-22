@@ -2,6 +2,10 @@
 
 require('../db.php');
 require("../function/function.php");
+require_once("{$_SERVER['DOCUMENT_ROOT']}/components/index.php");
+
+use Uwuzu\Components\Button;
+use Uwuzu\Components\Card;
 
 $softwarefile = "../server/uwuzuinfo.txt";
 $softwaredata = file_get_contents($softwarefile);
@@ -218,9 +222,16 @@ $pdo = null;
                 <input type="submit" class = "irobutton" name="btn_submit" value="次へ">
             </form>
 
-            <div class="btnbox">
-                <a href="index.php" class="sirobutton">戻る</a>
-            </div>
+            <?php Card::start(
+                bypassSanitization: true,
+            ); ?>
+                <?php Button::create(
+                    color: Button\Color::Tonal,
+                    label: '戻る',
+                    href: '/admin/index.php',
+                    size: Button\Size::Large,
+                ); ?>
+            <?php Card::end(); ?>
         </div>
         
     </div>

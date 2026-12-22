@@ -5,6 +5,7 @@
   background-color: #fff0;
   border: none;
   border-radius: 0;
+  cursor: pointer;
   display: flex;
   justify-content: center;
   margin: 0;
@@ -23,14 +24,14 @@
   & > .uwuzu-button__container {
     align-items: center;
     background-color: var(--_uwuzu-button-enabled-container-color, #fff0);
-    block-size: var(--_uwuzu-button-container-block-size, 48px);
+    margin-inline: var(--_uwuzu-button-container-inline-padding-offset, 6px);
+    min-block-size: var(--_uwuzu-button-container-block-size, 36px);
     border-radius: 1000px;
-    cursor: pointer;
     display: flex;
     inline-size: fit-content;
     outline: 1px solid var(--_uwuzu-button-enabled-outline-color, #fff0);
     outline-offset: -1px;
-    padding-inline: var(--_uwuzu-button-container-inline-padding, 24px);
+    padding-inline: var(--_uwuzu-button-container-inline-padding, 32px);
     position: relative;
     transition-duration: 250ms;
     transition-property:
@@ -43,12 +44,14 @@
 
     & > .uwuzu-button__label {
       color: var(--_uwuzu-button-enabled-label-color, #fff0);
-      font: 400 var(--_uwuzu-button-label-font-size, 1rem) / 1.5 var(--Head-fonts, 'Zen Maru Gothic'), sans-serif;
+      font: 400 var(--_uwuzu-button-label-font-size, 1.125rem) / 1.5 var(--Head-fonts, 'Zen Maru Gothic'), sans-serif;
+      overflow-wrap: break-word;
+      text-align: center;
       transition: color 250ms ease-in-out;
     }
     .uwuzu-button--state-disabled > & {
       background-color: var(--_uwuzu-button-disabled-container-color, #fff0);
-      opacity: 0.38;
+      opacity: 0.6;
       outline-color: var(--_uwuzu-button-disabled-outline-color, #fff0);
 
       .uwuzu-button__label {
@@ -65,8 +68,9 @@
     }
     :hover > & {
       background-color: var(--_uwuzu-button-hovered-container-color, #fff0);
+      margin-inline: 0;
       outline-color: var(--_uwuzu-button-hovered-outline-color, #fff0);
-      padding-inline: calc(var(--_uwuzu-button-container-inline-padding, 24px) + var(--_uwuzu-button-container-inline-padding-offset, 8px));
+      padding-inline: calc(var(--_uwuzu-button-container-inline-padding, 32px) + var(--_uwuzu-button-container-inline-padding-offset, 6px));
 
       & > .uwuzu-button__label {
         color: var(--_uwuzu-button-hovered-label-color, #fff0);
@@ -74,8 +78,9 @@
     }
     :active > & {
       background-color: var(--_uwuzu-button-pressed-container-color, #fff0);
+      margin-inline: calc(var(--_uwuzu-button-container-inline-padding-offset, 6px) * 2);
       outline-color: var(--_uwuzu-button-pressed-outline-color, #fff0);
-      padding-inline: calc(var(--_uwuzu-button-container-inline-padding, 24px) - var(--_uwuzu-button-container-inline-padding-offset, 8px));
+      padding-inline: calc(var(--_uwuzu-button-container-inline-padding, 32px) - var(--_uwuzu-button-container-inline-padding-offset, 6px));
 
       & > .uwuzu-button__label {
         color: var(--_uwuzu-button-pressed-label-color, #fff0);
@@ -114,7 +119,7 @@
 }
 /* Color: ghost */
 .uwuzu-button--color-ghost {
-  --_uwuzu-button-disabled-container-color: light-dark(#fff0, var(--dark-background-color, #0c0c0c));
+  --_uwuzu-button-disabled-container-color: light-dark(var(--sub-color, #fffae6), var(--dark-background-color, #0c0c0c));
   --_uwuzu-button-disabled-label-color: var(--main-color, #ffc832);
   --_uwuzu-button-disabled-outline-color: light-dark(#fff0, var(--dark-border-color, #252525));
   --_uwuzu-button-enabled-container-color: light-dark(#fff0, var(--dark-background-color, #0c0c0c));
@@ -203,21 +208,21 @@
 /* Size: small */
 .uwuzu-button--size-small {
   --_uwuzu-button-container-block-size: 24px;
-  --_uwuzu-button-container-inline-padding: 24px;
-  --_uwuzu-button-container-inline-padding-offset: 6px;
-  --_uwuzu-button-label-font-size: 1rem;
+  --_uwuzu-button-container-inline-padding: 20px;
+  --_uwuzu-button-container-inline-padding-offset: 4px;
+  --_uwuzu-button-label-font-size: 0.875rem;
 }
 /* Size: medium */
 .uwuzu-button--size-medium {
   --_uwuzu-button-container-block-size: 36px;
-  --_uwuzu-button-container-inline-padding: 36px;
-  --_uwuzu-button-container-inline-padding-offset: 9px;
+  --_uwuzu-button-container-inline-padding: 32px;
+  --_uwuzu-button-container-inline-padding-offset: 6px;
   --_uwuzu-button-label-font-size: 1.125rem;
 }
 /* Size: large */
 .uwuzu-button--size-large {
   --_uwuzu-button-container-block-size: 48px;
-  --_uwuzu-button-container-inline-padding: 48px;
+  --_uwuzu-button-container-inline-padding: 84px;
   --_uwuzu-button-container-inline-padding-offset: 12px;
   --_uwuzu-button-label-font-size: 1.375rem;
 }
