@@ -150,8 +150,8 @@ class Button
         string $semanticName,
     ): string {
         $inner = array_filter([
-            !is_null($icon) ? "<span aria-hidden='true' class='{$semanticName}__icon'><svg><use href='{$icon}' /></svg></span>" : null,
-            !is_null($label) ? "<span class='{$semanticName}__label'>{$label}</span>" : null,
+            !is_null($icon) ? "<div aria-hidden='true' class='{$semanticName}__icon'><svg><use href='{$icon}' /></svg></div>" : null,
+            !is_null($label) ? "<div class='{$semanticName}__label'>{$label}</div>" : null,
         ]);
 
         return implode('', $inner);
