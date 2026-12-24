@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Uwuzu\Components;
 
 require_once __DIR__ . '/escape_html.php';

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Uwuzu;
 
 // Autoload classes under the `Uwuzu\Components` namespace
