@@ -3,27 +3,19 @@
 @import 'focus_ring.css';
 
 .uwuzu-component {
-  ol, ul {
-    list-style: none;
-    margin-block: 0.5em;
-    padding: 0;
+  ol, p, ul {
+    margin: 0;
 
-    &:first-child {
-      margin-block-start: 0;
+    &:not(:first-child) {
+      margin-block-start: 0.5em;
     }
-    &:last-child {
-      margin-block-end: 0;
+    &:not(:last-child) {
+      margin-block-end: 0.5em;
     }
   }
-  p {
-    margin-block: 0.5em;
-
-    &:first-child {
-      margin-block-start: 0;
-    }
-    &:last-child {
-      margin-block-end: 0;
-    }
+  ol, ul {
+    list-style: none;
+    padding: 0;
   }
 }
 :root {
