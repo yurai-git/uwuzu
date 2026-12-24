@@ -6,11 +6,20 @@ The card component is a container that can be used to group related content.
 
 Cards are created using the `start()` and `end()` methods.
 
+### Colors
+
+There are two colors of the component: `Filled` and `Outlined` (default). Use
+the `color` parameter to specify the color.
+
 ```php
-<?php Card::start(); ?>
+<?php Card::start(
+    color: Card\Color::Filled,
+); ?>
     Hello, world!
 <?php Card::end(); ?>
 ```
+
+### Bypass sanitization
 
 Use the `bypassSanitization` parameter to bypass HTML sanitization of the inner
 content. Do not pass user-generated content with this parameter enabled.
@@ -36,9 +45,9 @@ parameter.
 
 ### `start()`
 
-| Name                 | Type                 | Default           | Description                                                        |
-| -------------------- | -------------------- | ----------------- | ------------------------------------------------------------------ |
-| `ariaLabel`          | `string \| null`     | `null`            | Adds an accessible name. Equivalent to the `aria-label` attribute. |
-| `bypassSanitization` | `boolean`            | `false`           | Bypasses HTML sanitization of the inner content.                   |
-| `color`              | `Color ('Outlined')` | `Color::Outlined` | Defines the color of the component.                                |
-| `semanticName`       | `string`             | `'uwuzu-card'`    | Defines the semantic name of the component.                        |
+| Name                 | Type                             | Default           | Description                                                        |
+| -------------------- | -------------------------------- | ----------------- | ------------------------------------------------------------------ |
+| `ariaLabel`          | `string \| null`                 | `null`            | Adds an accessible name. Equivalent to the `aria-label` attribute. |
+| `bypassSanitization` | `boolean`                        | `false`           | Bypasses HTML sanitization of the inner content.                   |
+| `color`              | `Color ('Filled' \| 'Outlined')` | `Color::Outlined` | Defines the color of the component.                                |
+| `semanticName`       | `string`                         | `'uwuzu-card'`    | Defines the semantic name of the component.                        |
