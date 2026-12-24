@@ -121,7 +121,7 @@ class Button
 
     public static function getEnd(): string
     {
-        $content = ob_get_clean();
+        $content = Helper::MinifyHtml(ob_get_clean());
         $stack = array_pop(self::$stack);
 
         $rootStart = implode(' ', [$stack->element, $stack->attributes]);
@@ -133,15 +133,15 @@ class Button
         $containerEnd = 'div';
         $rootEnd = $stack->element;
 
-        $result = <<<EOT
-        <{$rootStart}>
-            <{$containerStart}>
-                {$innerContent}
-                {$inner}
-                {$focusRing}
-            </{$containerEnd}>
-        </{$rootEnd}>
-        EOT;
+        $result = implode('', [
+            "<{$rootStart}>",
+            "<{$containerStart}>",
+            $innerContent,
+            $inner,
+            $focusRing,
+            "</{$containerEnd}>",
+            "</{$rootEnd}>",
+        ]);
 
         return $result;
     }

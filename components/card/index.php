@@ -53,18 +53,18 @@ class Card
 
     public static function getEnd(): string
     {
-        $content = ob_get_clean();
+        $content = Helper::MinifyHtml(ob_get_clean());
         $stack = array_pop(self::$stack);
 
         $rootStart = implode(' ', [$stack->element, $stack->attributes]);
         $innerContent = Helper::EscapeHtml(bypassSanitization: $stack->bypassSanitization, string: $content);
         $rootEnd = $stack->element;
 
-        $result = <<<EOT
-        <{$rootStart}>
-            {$innerContent}
-        </{$rootEnd}>
-        EOT;
+        $result = implode('', [
+            "<{$rootStart}>",
+            $innerContent,
+            "</{$rootEnd}>",
+        ]);
 
         return $result;
     }
