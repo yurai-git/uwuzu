@@ -26,6 +26,7 @@ Accessible UI component logics built with PHP for uwuzu.
 - [ ] Add Header
 - [ ] Add Icon
 - [ ] Add Icon button
+- [ ] Add Layout
 - [ ] Add List
 - [ ] Add Loading
 - [ ] Add Media
