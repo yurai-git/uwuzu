@@ -214,13 +214,11 @@ $pdo = null;
                     <p>Already setが設定済みでNot setが未設定です。</p>
                     <p>PHPの必須モジュールの確認は全ての必須モジュールを対象に行われるものではありません。php側にてデフォルトでインストール・有効になっているものはチェック・表示しない場合がございます。</p>
                 </div>
-                <div class="content">
-                    <ul>
-                        <?php foreach ($extension_status as $name => $status): ?>
-                            <li><?= htmlspecialchars($name); ?> : <?= $status ? "Already set✅" : "Not set🟥"; ?></li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
+                <ul>
+                    <?php foreach ($extension_status as $name => $status): ?>
+                        <li><?= htmlspecialchars($name); ?> : <?= $status ? "Already set✅" : "Not set🟥"; ?></li>
+                    <?php endforeach; ?>
+                </ul>
             <?php Card::end(); ?>
 
         <p>uwuzu<br>Version : <?php echo $uwuzuinfo[1]?></p>

@@ -16,20 +16,18 @@
     transition-duration: 250ms;
     transition-property: background-color, outline-color;
     transition-timing-function: ease-in-out;
+    color: light-dark(var(--text-color, #252525), var(--dark-text-color, #fff));
+    font: 400 1rem / 1.5 var(--Text-fonts, 'BIZ UDPGothic'), sans-serif;
+    overflow-wrap: break-word;
+    text-align: start;
+    transition: color 250ms ease-in-out;
 
-    & > .content {
-      color: light-dark(var(--text-color, #252525), var(--dark-text-color, #fff));
-      font: 400 1rem / 1.5 var(--Text-fonts, 'BIZ UDPGothic'), sans-serif;
-      overflow-wrap: break-word;
-      text-align: start;
-      transition: color 250ms ease-in-out;
-    }
     & > .supporting-text {
       color: light-dark(var(--subtext-color, #999), var(--dark-subtext-color, #ccc));
+      display: flex;
+      flex-direction: column;
       font: 400 0.75rem / 1.5 var(--Text-fonts, 'BIZ UDPGothic'), sans-serif;
-      overflow-wrap: break-word;
-      text-align: start;
-      transition: color 250ms ease-in-out;
+      gap: 0.5em;
     }
     & > .uwuzu-button {
       align-self: center;
@@ -37,6 +35,11 @@
   }
 }
 
+/* Color: filled */
+.uwuzu-card--color-filled {
+  --_uwuzu-card-enabled-container-color: light-dark(var(--tl-color, #f7f7f7), var(--dark-background-color, #0c0c0c));
+  --_uwuzu-card-enabled-outline-color: #fff0;
+}
 /* Color: outlined */
 .uwuzu-card--color-outlined {
   --_uwuzu-card-enabled-container-color: light-dark(var(--background-color, #f5f5f5), var(--dark-sub-color, #181616));
