@@ -215,16 +215,11 @@ $pdo = null;
                     <p>PHPの必須モジュールの確認は全ての必須モジュールを対象に行われるものではありません。php側にてデフォルトでインストール・有効になっているものはチェック・表示しない場合がございます。</p>
                 </div>
                 <div class="content">
-                    <?php foreach ($extension_status as $name => $status): ?>
-                        <ul>
-                            <li>
-                                <?= htmlspecialchars($name); ?> :
-                                <?php
-                                    echo $status ? "Already set✅" : "Not set🟥";
-                                ?>
-                            </li>
-                        </ul>
-                    <?php endforeach; ?>
+                    <ul>
+                        <?php foreach ($extension_status as $name => $status): ?>
+                            <li><?= htmlspecialchars($name); ?> : <?= $status ? "Already set✅" : "Not set🟥"; ?></li>
+                        <?php endforeach; ?>
+                    </ul>
                 </div>
             <?php Card::end(); ?>
 
