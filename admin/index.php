@@ -3,6 +3,7 @@ require('../db.php');
 require("../function/function.php");
 require_once("{$_SERVER['DOCUMENT_ROOT']}/components/index.php");
 
+use Uwuzu\Components\AppWrapper;
 use Uwuzu\Components\Button;
 use Uwuzu\Components\Card;
 
@@ -140,32 +141,40 @@ foreach ($extensions_to_check as $extension_id => $display_name){
 $pdo = null;
 
 ?>
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<link rel="stylesheet" href="../css/style.css">
-<script src="../js/jquery-min.js"></script>
-<script src="../js/unsupported.js"></script>
-<script src="../js/console_notice.js"></script>
-<link rel="apple-touch-icon" type="../image/png" href="../favicon/apple-touch-icon-180x180.png">
-<link rel="icon" type="image/png" href="../favicon/icon-192x192.png">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>uwuzuへようこそ！！！ - <?php echo safetext($serversettings["serverinfo"]["server_name"]);?></title>
-</head>
+<?php AppWrapper::start(
+    links: [
+        [
+            'rel' => 'stylesheet',
+            'href' => '/css/style.css',
+        ],
+    ],
+    scripts: [
+        [
+            'src' => '/js/jquery-min.js',
+            'defer' => true,
+        ],
+        [
+            'src' => '/js/unsupported.js',
+            'defer' => true,
+        ],
+        [
+            'src' => '/js/console_notice.js',
+            'defer' => true,
+        ],
+        [
+            'src' => '/js/back.js',
+            'defer' => true,
+        ],
+    ],
+    title: 'uwuzuへようこそ！！！',
+); ?>
+    <div class="leftbox">
+        <div class="logo">
+            <img src="../img/uwuzulogo.svg">
+        </div>
 
-
-<script src="../js/back.js"></script>
-<body>
-
-
-<div class="leftbox">
-    <div class="logo">
-        <img src="../img/uwuzulogo.svg">
-    </div>
-
-    <div class="textbox">
-        <h1>uwuzuへようこそ！！！</h1>
+        <div class="textbox">
+            <h1>uwuzuへようこそ！！！</h1>
             <?php if( !empty($error_message) ): ?>
                 <ul class="errmsg">
                     <?php foreach( $error_message as $value ): ?>
@@ -173,83 +182,79 @@ $pdo = null;
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-        <script src="../js/back.js"></script>
+            <script src="../js/back.js"></script>
 
-        <p>おめでとうございます！！！</p>
-        <p>uwuzuの導入が完了しました！</p>
+            <p>おめでとうございます！！！</p>
+            <p>uwuzuの導入が完了しました！</p>
 
-        <?php if($db_error === true){?>
-            <p>uwuzuのセットアップをしたいところですが...<br>
-                データベースの接続にエラーが発生しているようです。<br>
-                上の赤枠のエラーコードへの対応をお願いします。<br>
-                <br>
-                なお、データベースの接続設定をやり直す場合は、db.phpを空欄のファイルにしてください。
-            </p>
-            <div class="p2">正常動作中のuwuzuのdb.phpを空欄のファイルにすると、これまで正常にデータベースに接続できていてデータを既に保存していた場合に、データの復号に問題が発生してしまい、uwuzuを使用できなくなるおそれがございます。<br>
-                操作は慎重に...！</div>
-        <?php }else{?>
-        <p>これよりuwuzuのセットアップを開始します！<br>
-            セットアップを始める前に、PHPの必須モジュールがインストールされているか、以下の欄をみてご確認ください。<br>
-            Not setが一つでもある場合は再度モジュールの設定を行ってください！<br>
-            <br>
-            <?php if($db_php === true){?>
-                db.phpの設定は済んでいるようですね、それでは早速セットアップを開始しましょう！
+            <?php if($db_error === true){?>
+                <p>uwuzuのセットアップをしたいところですが...<br>
+                    データベースの接続にエラーが発生しているようです。<br>
+                    上の赤枠のエラーコードへの対応をお願いします。<br>
+                    <br>
+                    なお、データベースの接続設定をやり直す場合は、db.phpを空欄のファイルにしてください。
+                </p>
+                <div class="p2">正常動作中のuwuzuのdb.phpを空欄のファイルにすると、これまで正常にデータベースに接続できていてデータを既に保存していた場合に、データの復号に問題が発生してしまい、uwuzuを使用できなくなるおそれがございます。<br>
+                    操作は慎重に...！</div>
             <?php }else{?>
-                また、uwuzuのセットアップを始める前に、以下の情報をあなたが知っている必要があります！<br>
-                - データベース名(空のデータベースを用意してください。)<br>
-                - データベースを管理できるユーザー名<br>
-                - データベースへアクセスできるユーザーのパスワード<br>
-                - データベースのホストアドレス<br>
-                これらの情報はuwuzuがデータベースを使用するために必要で、uwuzu導入フォルダ内のdb.phpに保存されます。<br>
-                もしこのあとうまくセットアップが継続できなければ手動でdb.phpに上の情報を保存してください！<br>
-                これらのデータをあなたが知っているのであれば早速セットアップを開始しましょう！<br>
-            <?php }?>
-            <br>
-            セットアップ中にエラーに遭遇した場合はdocs.uwuzu.comを確認し、解消に向けて取り組みましょう！</p>
+                <p>これよりuwuzuのセットアップを開始します！<br>
+                    セットアップを始める前に、PHPの必須モジュールがインストールされているか、以下の欄をみてご確認ください。<br>
+                    Not setが一つでもある場合は再度モジュールの設定を行ってください！<br>
+                    <br>
+                    <?php if($db_php === true){?>
+                        db.phpの設定は済んでいるようですね、それでは早速セットアップを開始しましょう！
+                    <?php }else{?>
+                        また、uwuzuのセットアップを始める前に、以下の情報をあなたが知っている必要があります！<br>
+                        - データベース名(空のデータベースを用意してください。)<br>
+                        - データベースを管理できるユーザー名<br>
+                        - データベースへアクセスできるユーザーのパスワード<br>
+                        - データベースのホストアドレス<br>
+                        これらの情報はuwuzuがデータベースを使用するために必要で、uwuzu導入フォルダ内のdb.phpに保存されます。<br>
+                        もしこのあとうまくセットアップが継続できなければ手動でdb.phpに上の情報を保存してください！<br>
+                        これらのデータをあなたが知っているのであれば早速セットアップを開始しましょう！<br>
+                    <?php }?>
+                    <br>
+                    セットアップ中にエラーに遭遇した場合はdocs.uwuzu.comを確認し、解消に向けて取り組みましょう！</p>
 
-            <?php Card::start(
-                bypassSanitization: true,
-            ); ?>
-                <div class="supporting-text">
-                    <p>Already setが設定済みでNot setが未設定です。</p>
-                    <p>PHPの必須モジュールの確認は全ての必須モジュールを対象に行われるものではありません。php側にてデフォルトでインストール・有効になっているものはチェック・表示しない場合がございます。</p>
-                </div>
-                <ul>
-                    <?php foreach ($extension_status as $name => $status): ?>
-                        <li><?= htmlspecialchars($name); ?> : <?= $status ? "Already set✅" : "Not set🟥"; ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php Card::end(); ?>
-
-        <p>uwuzu<br>Version : <?php echo $uwuzuinfo[1]?></p>
-            <?php Card::start(
-                bypassSanitization: true,
-            ); ?>
-                <?php Button::create(
-                    label: 'セットアップ開始！',
-                    href: '/admin/setup_db_php.php',
-                    size: Button\Size::Large,
+                <?php Card::start(
+                    bypassSanitization: true,
                 ); ?>
-            <?php Card::end(); ?>
+                    <div class="supporting-text">
+                        <p>Already setが設定済みでNot setが未設定です。</p>
+                        <p>PHPの必須モジュールの確認は全ての必須モジュールを対象に行われるものではありません。php側にてデフォルトでインストール・有効になっているものはチェック・表示しない場合がございます。</p>
+                    </div>
+                    <ul>
+                        <?php foreach ($extension_status as $name => $status): ?>
+                            <li><?= htmlspecialchars($name); ?> : <?= $status ? "Already set✅" : "Not set🟥"; ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php Card::end(); ?>
+
+                <p>uwuzu<br>Version : <?php echo $uwuzuinfo[1]?></p>
+                <?php Card::start(
+                    bypassSanitization: true,
+                ); ?>
+                    <?php Button::create(
+                        label: 'セットアップ開始！',
+                        href: '/admin/setup_db_php.php',
+                        size: Button\Size::Large,
+                    ); ?>
+                <?php Card::end(); ?>
+
+            <?php }?>
+            
         </div>
-
-        <?php }?>
-        
     </div>
-</div>
 
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
-function checkForm(inputElement) {
-    var str = inputElement.value;
-    while (str.match(/[^A-Za-z\d_]/)) {
-        str = str.replace(/[^A-Za-z\d_]/, "");
-    }
-    inputElement.value = str;
-}
-</script>
-
-
-</body>
-</html>
+        function checkForm(inputElement) {
+            var str = inputElement.value;
+            while (str.match(/[^A-Za-z\d_]/)) {
+                str = str.replace(/[^A-Za-z\d_]/, "");
+            }
+            inputElement.value = str;
+        }
+    </script>
+<?php AppWrapper::end(); ?>

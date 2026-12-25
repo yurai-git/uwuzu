@@ -107,7 +107,7 @@ class Button
             $element = 'button';
         }
 
-        $result = (object)[
+        $result = [
             'attributes' => $attributes,
             'bypassSanitization' => $bypassSanitization,
             'element' => $element,
@@ -121,22 +121,22 @@ class Button
 
     public static function getEnd(): string
     {
-        $content = Helper::MinifyHtml(ob_get_clean());
+        $content = ob_get_clean();
         $stack = array_pop(self::$stack);
 
-        $rootStart = implode(' ', [$stack->element, $stack->attributes]);
-        $containerStart = implode(' ', ['div', "class='{$stack->semanticName}__container'"]);
-        $innerContent = Helper::EscapeHtml(bypassSanitization: $stack->bypassSanitization, string: $content);
-        $inner = $stack->inner;
-        $focusRing = FocusRing::getCreate(childName: "{$stack->semanticName}__focus-ring");
+        $rootStart = implode(' ', [$stack['element'], $stack['attributes']]);
+        $containerStart = implode(' ', ['div', "class='{$stack['semanticName']}__container'"]);
+        $sanitalizedContent = Helper::EscapeHtml(bypassSanitization: $stack['bypassSanitization'], string: $content);
+        $inner = $stack['inner'];
+        $focusRing = FocusRing::getCreate(childName: "{$stack['semanticName']}__focus-ring");
 
         $containerEnd = 'div';
-        $rootEnd = $stack->element;
+        $rootEnd = $stack['element'];
 
         $result = implode('', [
             "<{$rootStart}>",
             "<{$containerStart}>",
-            $innerContent,
+            $sanitalizedContent,
             $inner,
             $focusRing,
             "</{$containerEnd}>",
